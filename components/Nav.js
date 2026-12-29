@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
+import { me } from "../lib/content";
 
-const items = ["work", "experience", "blog", "contact"];
+const items = ["work", "experience", "contact"];
 
 export default function Nav() {
   const [active, setActive] = useState("");
@@ -24,6 +25,7 @@ export default function Nav() {
           <svg viewBox="0 0 60 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 Q12 1 22 5 T42 5 T58 4" pathLength="1" /></svg>
         </a>
       ))}
+      <a className="resume" href={me.resume} target="_blank" rel="noopener">Resume ↗</a>
     </nav>
   );
 }
