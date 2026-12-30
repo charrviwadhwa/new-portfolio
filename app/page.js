@@ -6,7 +6,7 @@ import Dock from "../components/Dock";
 import Projects from "../components/Projects";
 import Doodle from "../components/Doodles";
 import Fireflies from "../components/Fireflies";
-import { me, work, skills, praise } from "../lib/content";
+import { me, work, education, skills, praise } from "../lib/content";
 
 const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener">{children} ↗</a>;
 
@@ -48,17 +48,37 @@ export default function Home() {
 
         <Section id="experience" n="02" label="Where I’ve worked" title="Learning by" accent="doing.">
           <div className="timeline">
-            {work.map(([when, company, role, points]) => (
-              <Reveal key={company} className="step"><span className="mono">{when}</span><h3>{role} <em>at {company}</em></h3><ul>{points.map((t) => <li key={t}>{t}</li>)}</ul></Reveal>
+            {work.map(([when, company, role, points, icon, logo]) => (
+              <Reveal key={company} className="step">
+                <span className="mark" aria-hidden={!logo}>
+                  {logo ? <img src={logo} alt={`${company} logo`} /> : <span>{icon}</span>}
+                </span>
+                <span className="mono">{when}</span><h3>{role} <em>at {company}</em></h3><ul>{points.map((t) => <li key={t}>{t}</li>)}</ul>
+              </Reveal>
             ))}
           </div>
         </Section>
 
-        <Section id="achievements" n="03" label="Achievements" title="Small wins," accent="worth remembering.">
+        <Section id="education" n="03" label="Education" title="Curiosity, with" accent="a good foundation.">
+          <div className="education-list">
+            {education.map(([when, school, program, detail], index) => (
+              <Reveal key={school} className="education-item">
+                <span className="mono">{index === 0 ? "Education" : "Community"}</span>
+                <div>
+                  <h3>{school}</h3>
+                  <p>{program}{when && ` · ${when}`}</p>
+                </div>
+                {detail && <span className="education-detail mono">{detail}</span>}
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="achievements" n="04" label="Achievements" title="Small wins," accent="worth remembering.">
           <Achievements />
         </Section>
 
-        <Section id="toolkit" n="04" label="My toolkit" title="Tools I use to" accent="make things happen.">
+        <Section id="toolkit" n="05" label="My toolkit" title="Tools I use to" accent="make things happen.">
           <Reveal className="skillbox">
             {skills.map(([group, list]) => (
               <div key={group} className="skillrow">
@@ -72,12 +92,12 @@ export default function Home() {
         </Section>
 
         {praise.length > 0 && (
-          <Section id="words" n="05" label="Kind words" title="What people I’ve" accent="worked with say.">
+          <Section id="words" n="06" label="Kind words" title="A little appreciation" accent="from the people I’ve worked with.">
             <div className="notes">{praise.map(([q, who, role]) => <Reveal key={role} className="note"><blockquote>“{q}”</blockquote><p><b>{who}</b><br />{role}</p></Reveal>)}</div>
           </Section>
         )}
 
-        <Section id="contact" n={praise.length ? "06" : "05"} label="Let’s connect" title="Have something" accent="in mind?">
+        <Section id="contact" n={praise.length ? "07" : "06"} label="Let’s connect" title="Have something" accent="in mind?">
           <p className="quote">I’d love to hear about interesting problems, thoughtful teams and opportunities to build.</p>
           <a className="hello" href={me.links[1][1]} target="_blank" rel="noopener">Say hello ↗</a>
           <div className="actions">{me.links.map(([l, u]) => <Ext key={l} href={u}>{l}</Ext>)}<Ext href={me.resume}>Resume</Ext></div>
@@ -85,7 +105,7 @@ export default function Home() {
       </main>
       <Fireflies>
         <div className="outro">
-          <h2>Shipped it? Lights out.<br /><em>Go touch some grass.</em></h2>
+          <h2>Shipping code by day.<br /><em>Chasing fireflies by night.</em></h2>
           <p>Move your cursor to call the fireflies.</p>
         </div>
         <footer><a className="logo" href="#top">charvi.</a><span className="mono">Made with curiosity</span><a className="mono" href="#top">Back to top ↑</a></footer>

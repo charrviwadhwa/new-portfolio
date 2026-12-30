@@ -1,9 +1,7 @@
-"use client";
-import { useState } from "react";
 import { Reveal } from "./Motion";
 import { projects } from "../lib/content";
 
-const SHOW = 4; // cards shown before "View more"
+const SHOW = 4;
 
 const Links = ({ p }) => (
   <div className="actions">
@@ -13,12 +11,10 @@ const Links = ({ p }) => (
 );
 
 export default function Projects() {
-  const [all, setAll] = useState(false);
-  const hidden = projects.length - SHOW;
   return (
     <>
       <div className="featured">
-        {(all ? projects : projects.slice(0, SHOW)).map((p, i) => (
+        {projects.slice(0, SHOW).map((p, i) => (
           <Reveal key={p.name} className="feature">
             <div className={"cover c" + i % 6}>
               {p.image ? <img src={p.image} alt={p.name + " screenshot"} /> : <b>{p.mark}</b>}
@@ -31,11 +27,7 @@ export default function Projects() {
           </Reveal>
         ))}
       </div>
-      {hidden > 0 && (
-        <button className="more" onClick={() => setAll(!all)} aria-expanded={all}>
-          {all ? "Show less ↑" : `View ${hidden} more ↓`}
-        </button>
-      )}
+
     </>
   );
 }
